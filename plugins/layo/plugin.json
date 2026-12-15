@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "layo",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Make short brand videos starring AI influencers you design, with Layo.",
   "author": {
     "name": "Manafold Inc.",

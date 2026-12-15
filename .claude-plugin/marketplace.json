@@ -10,7 +10,7 @@
       "name": "layo",
       "source": "./plugins/layo",
       "description": "Make short brand videos starring AI influencers you design, with Layo.",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "category": "design",
       "tags": [
         "video",

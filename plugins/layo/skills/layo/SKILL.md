@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs network access to layo.co, and either the Layo MCP server (https://layo.co/mcp) or a Layo API key in the LAYO_API_KEY environment variable.
 metadata:
   homepage: https://docs.layo.co
-  version: "1.0.4"
+  version: "1.0.5"
 ---
 
 # Layo
@@ -71,6 +71,7 @@ curl -s https://layo.co/v1/balance -H "Authorization: Bearer $LAYO_API_KEY"
 | Create an image | `create_image` | `POST /v1/images` | **yes** |
 | Check a Generation | `get_generation` | `GET /v1/generations/{id}` | no |
 | Wait for up to 12 Generations at once | `wait_for_generations` | `GET /v1/generations` | no |
+| Show a storyboard: a video's shots in order | `show_storyboard` | `POST /v1/storyboards` | no |
 | List or get videos | `list_videos`, `get_video` | `GET /v1/videos`, `GET /v1/videos/{id}` | no |
 | List images | `list_images` | `GET /v1/images` | no |
 | Browse Layo's public sample gallery | `browse_explore` | `GET /v1/explore` | no |
@@ -103,6 +104,21 @@ List calls return pages: pass `nextCursor` back as `cursor` for the next page.
    permission for.
 4. It answers at once with a Generation: say what it cost (`creditsCharged`).
 5. Poll that Generation (see below) and share the links when it succeeds.
+
+## Plan a video of several shots
+
+1. `show_storyboard` with a `title`, the `shots` in order, up to 12, and the `aspect`: `16:9` unless they want it tall
+   (`9:16`). Give each one clear `action`, its `seconds`, and the `influencer`, with a `line` or a `camera` note when it
+   has one. It's free and starts nothing. Keep the same influencer throughout unless the person says otherwise.
+2. Change it with them. Layo doesn't keep a storyboard, so send the whole thing again each time.
+3. When they ask, make a shot's picture with `create_image`, using its influencer and the storyboard's `aspect`. Once it
+   has finished, make its video with `create_video`, with the same `aspect` and the picture in `medias`:
+   - A shot with no `line` starts on the picture: give it the purpose `start_frame`.
+   - A shot with a `line` can't start on a frame: send its `influencer` and `line`, and give the picture the purpose `scene`.
+     Leave `durationSeconds` out, since it runs as long as the line.
+4. Send the storyboard again with each id in the shot's `image` or `video`, to show what's finished.
+
+Each shot is its own video. Joining them into one is done outside Layo.
 
 ## Make an image
 
