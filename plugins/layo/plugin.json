@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "layo",
-  "version": "1.0.1",
+  "version": "1.0.4",
   "description": "Make short brand videos starring AI influencers you design, with Layo.",
   "author": {
     "name": "Manafold Inc.",
@@ -22,13 +22,13 @@
       "interface": {
         "displayName": "Layo",
         "shortDescription": "Videos with AI influencers",
-        "longDescription": "Layo makes short videos for brands, starring AI influencers you design.\n\nAn influencer is an invented person with a consistent look and voice that you reuse across videos. In Codex you can create an influencer from a description, choose their look and voice, and make a short video of them from a prompt, with an optional spoken line. You can also list the influencers and videos already in your Layo workspace.\n\nLayo asks before it makes anything, and it makes invented people only: it won't copy a real person's likeness.",
+        "longDescription": "Layo makes short videos for brands, starring AI influencers you design.\n\nAn influencer is an invented person with a consistent look and voice that you reuse across videos. In Codex you can create an influencer from a description, choose their look and voice, and make a short video of them from a prompt, with an optional spoken line. You can also list the influencers and videos already in your Layo workspace.\n\nLayo makes invented people only: it won't copy a real person's likeness.",
         "developerName": "Manafold Inc.",
         "category": "Creativity",
         "capabilities": [
           "Create AI influencers",
           "Make short videos",
-          "Confirm before creating"
+          "Check prices and credits"
         ],
         "websiteURL": "https://layo.co",
         "supportURL": "https://docs.layo.co",
